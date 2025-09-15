@@ -1,0 +1,35 @@
+const express = require('express');
+const cors = require('cors');
+const app = express();
+
+app.use(cors()); // Enable CORS
+
+const managementFeatures = [
+  {
+    title: "Soil Health",
+    description: "Monitor and improve soil quality...",
+    image: "https://via.placeholder.com/400x200?text=Soil+Health",
+    alt: "Soil health image"
+  },
+  {
+    title: "Irrigation",
+    description: "Efficient water management systems...",
+    image: "https://via.placeholder.com/400x200?text=Irrigation",
+    alt: "Irrigation image"
+  },
+  {
+    title: "Pest Control",
+    description: "Integrated pest management...",
+    image: "https://via.placeholder.com/400x200?text=Pest+Control",
+    alt: "Pest control image"
+  }
+];
+
+app.get('/api/features', (req, res) => {
+  res.json(managementFeatures);
+});
+
+const PORT = process.env.PORT || 5000;
+app.listen(PORT, () => {
+  console.log(`Backend running on port ${PORT}`);
+});
